@@ -1458,17 +1458,30 @@
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
 
     async function startCloudSync() {
-      try {
-        if (typeof __firebase_config === 'undefined') {
-          setSyncStatus('error', 'ໂໝດທົດລອງ (ບໍ່ໄດ້ຕໍ່ Cloud)');
-          if (members.length === 0) {
-            applyCloudMembers(JSON.parse(JSON.stringify(SAMPLE_DATA)));
-          }
-          return;
-        }
+      try  {
+      const firebaseConfig = {
+      apiKey: "AIzaSyDa3iqRcC1VPFZpN1Sf7erOI2Rsbnj2cLE",
+      authDomain: "nby-tree.firebaseapp.com",
+      projectId: "nby-tree",
+      storageBucket: "nby-tree.firebasestorage.app",
+      messagingSenderId: "357394745870",
+      appId: "1:357394745870:web:0da362f7a92f5133ac8a5f",
+      measurementId: "G-GP4B0MKBBZ"
+    };
 
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // RULE 3: Authenticate FIRST before any Firestore operation
+    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+      await signInWithCustomToken(auth, __initial_auth_token);
+    } else {
+      await signInAnonymously(auth);
+    }
+
+        
+                const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
 
